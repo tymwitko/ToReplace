@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -62,6 +63,7 @@ fun TaskInputScreen(
   var showCalendar by remember { mutableStateOf(false) }
   var showDropdown by remember { mutableStateOf(false) }
   var selectedCycleType by remember { mutableStateOf<CycleType?>(null) }
+  val context = LocalContext.current
 
   LaunchedEffect(Unit) {
     taskId?.let {
@@ -203,7 +205,8 @@ fun TaskInputScreen(
               descriptionFieldState.text.toString(),
               numberFieldState.text.toString().toInt(),
               cycleType,
-              lastDoneDate
+              lastDoneDate,
+              context::startActivity
             ) {
               navController.navigate(NavigationItem.TaskList.route)
             }

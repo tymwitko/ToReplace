@@ -1,6 +1,7 @@
 package com.tymwitko.toreplace.list
 
 import com.tymwitko.toreplace.R
+import kotlinx.datetime.DateTimeUnit
 
 enum class CycleType {
   DAYS, WEEKS, MONTHS, YEARS
@@ -21,4 +22,11 @@ fun CycleType.toStringResource() = when (this) {
   CycleType.WEEKS -> R.plurals.week
   CycleType.MONTHS -> R.plurals.month
   CycleType.YEARS -> R.plurals.year
+}
+
+fun CycleType.toTimeBased() = when (this) {
+  CycleType.DAYS -> DateTimeUnit.DAY
+  CycleType.WEEKS -> DateTimeUnit.WEEK
+  CycleType.MONTHS -> DateTimeUnit.MONTH
+  CycleType.YEARS -> DateTimeUnit.YEAR
 }

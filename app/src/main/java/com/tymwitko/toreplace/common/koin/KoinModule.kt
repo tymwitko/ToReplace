@@ -11,8 +11,9 @@ import com.tymwitko.toreplace.list.FetchTasksUseCase
 import com.tymwitko.toreplace.list.TaskListViewModel
 import com.tymwitko.toreplace.list.UpdateTaskUseCase
 import com.tymwitko.toreplace.list.db.ChoreRepository
-import com.tymwitko.toreplace.newtask.TaskInputViewModel
+import com.tymwitko.toreplace.newtask.AddCalendarReminderUseCase
 import com.tymwitko.toreplace.newtask.SubmitTaskUseCase
+import com.tymwitko.toreplace.newtask.TaskInputViewModel
 import com.tymwitko.toreplace.settings.SettingsHolder
 import com.tymwitko.toreplace.settings.SettingsViewModel
 import com.tymwitko.toreplace.settings.ui.UiSettingsViewModel
@@ -52,7 +53,7 @@ val appModule = module {
   singleOf(::DeleteTaskUseCase)
   singleOf(::UpdateStatsUseCase)
   viewModel {
-    TaskInputViewModel(get(), get())
+    TaskInputViewModel(get(), get(), get())
   }
   viewModelOf(::UiSettingsViewModel)
   single {
@@ -63,5 +64,6 @@ val appModule = module {
       )
     )
   }
-  singleOf(::SettingsViewModel)
+  viewModelOf(::SettingsViewModel)
+  singleOf(::AddCalendarReminderUseCase)
 }

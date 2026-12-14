@@ -1,5 +1,6 @@
 package com.tymwitko.toreplace.newtask
 
+import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tymwitko.toreplace.common.Result
@@ -7,14 +8,17 @@ import com.tymwitko.toreplace.list.CycleType
 import com.tymwitko.toreplace.list.FetchTasksUseCase
 import com.tymwitko.toreplace.list.Interval
 import com.tymwitko.toreplace.list.Task
+import com.tymwitko.toreplace.list.toTimeBased
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 
 class TaskInputViewModel(
   private val submitTaskUseCase: SubmitTaskUseCase,
   private val fetchTasksUseCase: FetchTasksUseCase,
+  private val addCalendarReminderUseCase: AddCalendarReminderUseCase,
   private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
   fun submit(
@@ -24,6 +28,7 @@ class TaskInputViewModel(
     number: Int,
     cycleType: CycleType,
     startDate: LocalDate,
+    startActivity: (Intent) -> Unit,
     onSuccess: () -> Unit
   ) {
     viewModelScope.launch(dispatcher) {
@@ -37,7 +42,11 @@ class TaskInputViewModel(
             startDate
           )
         ) is Result.Success
-      ) viewModelScope.launch(Dispatchers.Main) { onSuccess() }
+      ) viewModelScope.launch(Dispatchers.Main) {
+        onSuccess()
+        val date = startDate.plus(number.toLong(), cycleType.toTimeBased())
+        addCalendarReminderUseCase(title, desc, date, startActivity)
+      }
     }
   }
 
