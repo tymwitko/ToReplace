@@ -21,7 +21,7 @@ class AddCalendarReminderUseCase {
       putExtra("allDay", true)
       putExtra("title", title)
       putExtra("description", description)
-      putExtra("calendar_id", id)
+      putExtra("_id", id)
     }
     startActivity(intent)
   }
