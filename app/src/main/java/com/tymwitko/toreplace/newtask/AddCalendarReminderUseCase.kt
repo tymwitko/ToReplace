@@ -5,7 +5,13 @@ import android.icu.util.Calendar
 import kotlinx.datetime.LocalDate
 
 class AddCalendarReminderUseCase {
-  operator fun invoke(title: String, description: String, date: LocalDate, startActivity: (Intent) -> Unit) {
+  operator fun invoke(
+    id: Int?,
+    title: String,
+    description: String,
+    date: LocalDate,
+    startActivity: (Intent) -> Unit
+  ) {
     val calendar = Calendar.getInstance()
     calendar.set(date.year, date.month.ordinal, date.day)
     val intent = Intent(Intent.ACTION_EDIT)
@@ -15,6 +21,7 @@ class AddCalendarReminderUseCase {
       putExtra("allDay", true)
       putExtra("title", title)
       putExtra("description", description)
+      putExtra("calendar_id", id)
     }
     startActivity(intent)
   }

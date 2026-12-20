@@ -45,7 +45,7 @@ class TaskInputViewModel(
       ) viewModelScope.launch(Dispatchers.Main) {
         onSuccess()
         val date = startDate.plus(number.toLong(), cycleType.toTimeBased())
-        addCalendarReminderUseCase(title, desc, date, startActivity)
+        addCalendarReminderUseCase(id?.toInt(), title, desc, date, startActivity)
       }
     }
   }
