@@ -1,8 +1,10 @@
 package com.tymwitko.toreplace.common.koin
 
+import android.content.ContentResolver
 import android.content.Context
 import androidx.room.Room
 import com.tymwitko.toreplace.common.Consts.SHARED_PREFS_KEY
+import com.tymwitko.toreplace.common.db.Migrations
 import com.tymwitko.toreplace.common.db.ReplaceDao
 import com.tymwitko.toreplace.common.db.ReplaceDatabase
 import com.tymwitko.toreplace.common.db.StatsDao
@@ -35,6 +37,7 @@ val appModule = module {
       klass = ReplaceDatabase::class.java,
       name = "replace.db"
     )
+      .addMigrations(Migrations.MIG_1_2)
       .build()
   }
   single<ReplaceDao> {
@@ -50,6 +53,7 @@ val appModule = module {
   singleOf(::FetchTasksUseCase)
   singleOf(::SubmitTaskUseCase)
   singleOf(::UpdateTaskUseCase)
+  single<ContentResolver> { androidContext().contentResolver }
   singleOf(::DeleteTaskUseCase)
   singleOf(::UpdateStatsUseCase)
   viewModel {

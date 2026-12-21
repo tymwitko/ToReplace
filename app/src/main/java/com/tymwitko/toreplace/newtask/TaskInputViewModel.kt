@@ -32,6 +32,20 @@ class TaskInputViewModel(
     onSuccess: () -> Unit
   ) {
     viewModelScope.launch(dispatcher) {
+      val date = startDate.plus(number.toLong(), cycleType.toTimeBased())
+      val calendarId =
+        when (
+          val res = addCalendarReminderUseCase(
+            id?.toInt(),
+            title,
+            desc,
+            date,
+            startActivity
+          )
+        ) {
+          is Result.Success -> res.data
+          is Result.Failure -> null
+        }
       if (
         submitTaskUseCase(
           Task(
@@ -39,13 +53,12 @@ class TaskInputViewModel(
             title,
             desc,
             Interval(number, cycleType),
-            startDate
+            startDate,
+            calendarId
           )
         ) is Result.Success
       ) viewModelScope.launch(Dispatchers.Main) {
         onSuccess()
-        val date = startDate.plus(number.toLong(), cycleType.toTimeBased())
-        addCalendarReminderUseCase(id?.toInt(), title, desc, date, startActivity)
       }
     }
   }

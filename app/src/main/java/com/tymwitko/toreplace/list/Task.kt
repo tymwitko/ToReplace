@@ -7,7 +7,8 @@ data class Task(
   val name: String,
   val description: String,
   val interval: Interval,
-  val lastTimeDone: LocalDate
+  val lastTimeDone: LocalDate,
+  val calendarId: Long?
 ) {
   fun toStringList() = listOf(
     id?.toString().orEmpty(),

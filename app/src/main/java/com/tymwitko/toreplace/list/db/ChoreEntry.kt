@@ -22,7 +22,10 @@ data class ChoreEntry(
   var intervalCode: String,
 
   @ColumnInfo(name = "last_done")
-  var lastTimeDone: String
+  var lastTimeDone: String,
+
+  @ColumnInfo(name = "calendar_id")
+  var calendarId: Long?
 ) {
 
   companion object {
@@ -33,13 +36,15 @@ data class ChoreEntry(
           name = task.name,
           description = task.description,
           intervalCode = task.interval.toCode(),
-          lastTimeDone = task.lastTimeDone.toString()
+          lastTimeDone = task.lastTimeDone.toString(),
+          calendarId = task.calendarId
         )
       } ?: ChoreEntry(
         name = task.name,
         description = task.description,
         intervalCode = task.interval.toCode(),
-        lastTimeDone = task.lastTimeDone.toString()
+        lastTimeDone = task.lastTimeDone.toString(),
+        calendarId = task.calendarId
       )
   }
 }
@@ -49,5 +54,6 @@ fun ChoreEntry.toDomain() = Task(
   name,
   description,
   Interval(intervalCode),
-  LocalDate.parse(lastTimeDone)
+  LocalDate.parse(lastTimeDone),
+  calendarId
 )

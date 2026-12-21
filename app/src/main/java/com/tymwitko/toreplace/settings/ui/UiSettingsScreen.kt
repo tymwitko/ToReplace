@@ -23,10 +23,10 @@ import com.tymwitko.toreplace.list.Interval
 import com.tymwitko.toreplace.list.Task
 import com.tymwitko.toreplace.list.TaskViewData
 import com.tymwitko.toreplace.list.ui.TaskListItem
-import kotlin.time.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.koin.androidx.compose.koinViewModel
+import kotlin.time.Clock
 
 @Composable
 fun UiSettingsScreen(
@@ -72,7 +72,8 @@ fun UiSettingsScreen(
           name = "Example task",
           description = "Example description (kinda long)",
           interval = Interval(7, CycleType.MONTHS),
-          lastTimeDone = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+          lastTimeDone = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date,
+          calendarId = null
         ),
         dueInDays = 420
       ),
