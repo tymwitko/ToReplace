@@ -31,4 +31,5 @@
     <string name="sorting_item_oldest">Oldest first</string>
     <string name="sorting_item_urgent">Most urgent first</string>
     <string name="sorting_item_not_urgent">Least urgent first</string>
+    <string name="add_reminder">Add reminder to calendar</string>
 </resources>

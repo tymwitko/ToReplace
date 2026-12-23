@@ -28,24 +28,27 @@ class TaskInputViewModel(
     number: Int,
     cycleType: CycleType,
     startDate: LocalDate,
+    shouldSaveToCalendar: Boolean,
     startActivity: (Intent) -> Unit,
     onSuccess: () -> Unit
   ) {
     viewModelScope.launch(dispatcher) {
       val date = startDate.plus(number.toLong(), cycleType.toTimeBased())
       val calendarId =
-        when (
-          val res = addCalendarReminderUseCase(
-            id?.toInt(),
-            title,
-            desc,
-            date,
-            startActivity
-          )
-        ) {
-          is Result.Success -> res.data
-          is Result.Failure -> null
-        }
+        if (shouldSaveToCalendar)
+          when (
+            val res = addCalendarReminderUseCase(
+              id?.toInt(),
+              title,
+              desc,
+              date,
+              startActivity
+            )
+          ) {
+            is Result.Success -> res.data
+            is Result.Failure -> null
+          }
+        else null
       if (
         submitTaskUseCase(
           Task(

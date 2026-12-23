@@ -18,6 +18,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -63,6 +64,7 @@ fun TaskInputScreen(
   var showCalendar by remember { mutableStateOf(false) }
   var showDropdown by remember { mutableStateOf(false) }
   var selectedCycleType by remember { mutableStateOf<CycleType?>(null) }
+  var shouldSaveToCalendar by remember { mutableStateOf(true) }
   val context = LocalContext.current
 
   LaunchedEffect(Unit) {
@@ -148,7 +150,9 @@ fun TaskInputScreen(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
       )
       Button(
-        modifier = Modifier.fillMaxSize().weight(1f),
+        modifier = Modifier
+          .fillMaxSize()
+          .weight(1f),
         onClick = {
           showDropdown = !showDropdown
         },
@@ -190,6 +194,21 @@ fun TaskInputScreen(
       }
     }
 
+    Row(
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Checkbox(
+        checked = shouldSaveToCalendar,
+        onCheckedChange = {
+          shouldSaveToCalendar = it
+        }
+      )
+      Text(
+        text = stringResource(R.string.add_reminder),
+        color = MaterialTheme.colorScheme.onBackground
+      )
+    }
+
     Button(
       enabled = titleFieldState.text.isNotBlank() &&
         numberFieldState.text.isNotBlank() &&
@@ -206,6 +225,7 @@ fun TaskInputScreen(
               numberFieldState.text.toString().toInt(),
               cycleType,
               lastDoneDate,
+              shouldSaveToCalendar,
               context::startActivity
             ) {
               navController.navigate(NavigationItem.TaskList.route)
