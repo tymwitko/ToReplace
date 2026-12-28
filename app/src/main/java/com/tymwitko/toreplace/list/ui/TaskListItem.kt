@@ -39,7 +39,7 @@ fun TaskListItem(
   viewData: TaskViewData,
   fontSize: TextUnit,
   itemSize: Dp,
-  navigateToEdit: (Long) -> Unit,
+  navigateToEdit: (Long, Long?) -> Unit,
   viewModel: TaskListViewModel = koinViewModel()
 ) {
   val ctx = LocalContext.current
@@ -61,7 +61,7 @@ fun TaskListItem(
       .pointerInput(Unit) {
         detectTapGestures(
           onTap = {
-            viewData.task.id?.let { p1 -> navigateToEdit(p1) }
+            viewData.task.id?.let { p1 -> navigateToEdit(p1, viewData.task.calendarId) }
           }
         )
       },

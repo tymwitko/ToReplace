@@ -12,7 +12,7 @@ fun TaskList(
   tasks: List<TaskViewData>,
   fontSize: TextUnit,
   itemSize: Dp,
-  navigateToEdit: (Long) -> Unit
+  navigateToEdit: (Long, Long?) -> Unit
 ) {
   LazyColumn {
     items(tasks, key = { it.task.id to it.task.name }) {

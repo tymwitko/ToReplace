@@ -35,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -55,6 +54,7 @@ import org.koin.androidx.compose.koinViewModel
 fun TaskInputScreen(
   navController: NavHostController,
   taskId: Long?,
+  calendarId: Long?,
   viewModel: TaskInputViewModel = koinViewModel()
 ) {
   val titleFieldState: TextFieldState = rememberTextFieldState()
@@ -65,7 +65,6 @@ fun TaskInputScreen(
   var showDropdown by remember { mutableStateOf(false) }
   var selectedCycleType by remember { mutableStateOf<CycleType?>(null) }
   var shouldSaveToCalendar by remember { mutableStateOf(true) }
-  val context = LocalContext.current
 
   LaunchedEffect(Unit) {
     taskId?.let {
@@ -223,10 +222,10 @@ fun TaskInputScreen(
               titleFieldState.text.toString(),
               descriptionFieldState.text.toString(),
               numberFieldState.text.toString().toInt(),
+              calendarId,
               cycleType,
               lastDoneDate,
-              shouldSaveToCalendar,
-              context::startActivity
+              shouldSaveToCalendar
             ) {
               navController.navigate(NavigationItem.TaskList.route)
             }

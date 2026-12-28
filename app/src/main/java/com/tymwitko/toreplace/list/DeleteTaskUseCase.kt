@@ -21,7 +21,7 @@ class DeleteTaskUseCase(
       Result.Failure(TaskListError.Exception(e.message.orEmpty()))
     }
 
-  private fun deleteCalendarEntry(id: Long) {
+  fun deleteCalendarEntry(id: Long) {
     val calendarUri = "content://com.android.calendar/events".toUri()
     val uri = ContentUris.withAppendedId(calendarUri, id)
     contentResolver.delete(uri, null, null)

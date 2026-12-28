@@ -79,7 +79,7 @@ fun UiSettingsScreen(
       ),
       fontSize = fontSliderPosition.sp,
       itemSize = marginSliderPosition.dp,
-      {}
+      { _, _ -> }
     )
   }
 }

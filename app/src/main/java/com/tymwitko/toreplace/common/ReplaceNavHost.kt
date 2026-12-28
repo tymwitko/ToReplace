@@ -72,7 +72,7 @@ fun ReplaceNavHost(
       TaskListScreen(navController)
     }
     composable(NavigationItem.NewTask.route) {
-      TaskInputScreen(navController, null)
+      TaskInputScreen(navController, null, null)
     }
     composable(NavigationItem.Donate.route) {
       LaunchedEffect(Unit) {
@@ -112,7 +112,27 @@ fun ReplaceNavHost(
       val taskId = backStack.arguments?.getLong("taskId") ?: return@composable
       TaskInputScreen(
         navController = navController,
-        taskId
+        taskId,
+        null
+      )
+    }
+    composable(
+      route = NavigationItem.EditTaskWithCalendarId.route,
+      arguments = listOf(
+        navArgument("taskId") {
+          type = NavType.LongType
+        },
+        navArgument("calendarId") {
+          type = NavType.LongType
+        }
+      )
+    ) { backStack ->
+      val taskId = backStack.arguments?.getLong("taskId") ?: return@composable
+      val calendarId = backStack.arguments?.getLong("calendarId") ?: return@composable
+      TaskInputScreen(
+        navController = navController,
+        taskId,
+        calendarId
       )
     }
   }
@@ -138,4 +158,5 @@ sealed class NavigationItem(val route: String) {
   object Settings : NavigationItem(Screen.SETTINGS.name)
   object DownloadLogs : NavigationItem(Screen.DOWNLOAD_LOGS.name)
   object EditTask : NavigationItem(Screen.EDIT_TASK.name + "/{taskId}")
+  object EditTaskWithCalendarId : NavigationItem(Screen.EDIT_TASK.name + "/{taskId}/{calendarId}")
 }

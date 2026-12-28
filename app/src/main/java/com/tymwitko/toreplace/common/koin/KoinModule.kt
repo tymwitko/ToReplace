@@ -57,7 +57,7 @@ val appModule = module {
   singleOf(::DeleteTaskUseCase)
   singleOf(::UpdateStatsUseCase)
   viewModel {
-    TaskInputViewModel(get(), get(), get())
+    TaskInputViewModel(get(), get(), get(), get())
   }
   viewModelOf(::UiSettingsViewModel)
   single {

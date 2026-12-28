@@ -134,8 +134,10 @@ fun TaskListScreen(
             state.list,
             viewModel.getFontSize(),
             viewModel.getMarginSize()
-            ) {
-            navController.navigate("${Screen.EDIT_TASK}/$it")
+            ) { id, calId ->
+            navController.navigate(
+              "${Screen.EDIT_TASK}/$id" + (calId?.let { "/$calId" } ?: "")
+            )
           }
 
           state.taskToDelete?.let {
