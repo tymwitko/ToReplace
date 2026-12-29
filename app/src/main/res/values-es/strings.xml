@@ -31,4 +31,5 @@
     <string name="sorting_item_urgent">Más urgente primero</string>
     <string name="sorting_item_not_urgent">Menos urgente primero</string>
     <string name="add_reminder">Añadir recordatorio al calendario</string>
+    <string name="update_reminder">Actualizar recordatorio en calendario</string>
 </resources>

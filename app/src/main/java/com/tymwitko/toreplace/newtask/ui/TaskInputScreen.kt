@@ -203,7 +203,9 @@ fun TaskInputScreen(
         }
       )
       Text(
-        text = stringResource(R.string.add_reminder),
+        text = stringResource(
+          if (calendarId != null) R.string.update_reminder else R.string.add_reminder
+        ),
         color = MaterialTheme.colorScheme.onBackground
       )
     }

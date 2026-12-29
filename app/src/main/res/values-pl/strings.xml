@@ -32,4 +32,5 @@
     <string name="sorting_item_urgent">Najpierw najpilniejsze</string>
     <string name="sorting_item_not_urgent">Najpierw najmniej pilne</string>
     <string name="add_reminder">Dodaj przypomnienie w kalendarzu</string>
+    <string name="update_reminder">Zaktualizuj przypomnienie w kalendarzu</string>
 </resources>
