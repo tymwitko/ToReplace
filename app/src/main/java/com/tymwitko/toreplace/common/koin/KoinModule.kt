@@ -3,6 +3,7 @@ package com.tymwitko.toreplace.common.koin
 import android.content.ContentResolver
 import android.content.Context
 import androidx.room.Room
+import com.tymwitko.toreplace.calendar.CalendarManager
 import com.tymwitko.toreplace.common.Consts.SHARED_PREFS_KEY
 import com.tymwitko.toreplace.common.db.Migrations
 import com.tymwitko.toreplace.common.db.ReplaceDao
@@ -13,7 +14,6 @@ import com.tymwitko.toreplace.list.FetchTasksUseCase
 import com.tymwitko.toreplace.list.TaskListViewModel
 import com.tymwitko.toreplace.list.UpdateTaskUseCase
 import com.tymwitko.toreplace.list.db.ChoreRepository
-import com.tymwitko.toreplace.newtask.AddCalendarReminderUseCase
 import com.tymwitko.toreplace.newtask.SubmitTaskUseCase
 import com.tymwitko.toreplace.newtask.TaskInputViewModel
 import com.tymwitko.toreplace.settings.SettingsHolder
@@ -57,7 +57,7 @@ val appModule = module {
   singleOf(::DeleteTaskUseCase)
   singleOf(::UpdateStatsUseCase)
   viewModel {
-    TaskInputViewModel(get(), get(), get(), get())
+    TaskInputViewModel(get(), get())
   }
   viewModelOf(::UiSettingsViewModel)
   single {
@@ -69,5 +69,5 @@ val appModule = module {
     )
   }
   viewModelOf(::SettingsViewModel)
-  singleOf(::AddCalendarReminderUseCase)
+  singleOf(::CalendarManager)
 }

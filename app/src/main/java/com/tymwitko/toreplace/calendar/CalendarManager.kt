@@ -1,21 +1,36 @@
-package com.tymwitko.toreplace.newtask
+package com.tymwitko.toreplace.calendar
 
 import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.ContentValues
 import android.icu.util.Calendar
 import android.provider.CalendarContract.Events
 import androidx.compose.ui.text.intl.Locale
-import com.tymwitko.toreplace.common.CalendarError
-import com.tymwitko.toreplace.common.Error
-import com.tymwitko.toreplace.common.Result
+import androidx.core.net.toUri
+import com.tymwitko.toreplace.list.Task
 import kotlinx.datetime.LocalDate
 
-class AddCalendarReminderUseCase(private val contentResolver: ContentResolver) {
-  operator fun invoke(
+class CalendarManager(private val contentResolver: ContentResolver) {
+
+  fun deleteCalendarEntry(id: Long) {
+    val calendarUri = "content://com.android.calendar/events".toUri()
+    val uri = ContentUris.withAppendedId(calendarUri, id)
+    contentResolver.delete(uri, null, null)
+  }
+
+  fun updateCalendarEntry(
+    task: Task,
+    date: LocalDate
+  ): Long? {
+    task.calendarId?.let(::deleteCalendarEntry)
+    return addCalendarEntry(task.name, task.description, date)
+  }
+
+  private fun addCalendarEntry(
     title: String,
     description: String,
     date: LocalDate
-  ): Result<Long, Error> = try {
+  ): Long? {
     val calendar = Calendar.getInstance()
     calendar.set(date.year, date.month.ordinal, date.day)
 
@@ -30,10 +45,6 @@ class AddCalendarReminderUseCase(private val contentResolver: ContentResolver) {
       put(Events.DESCRIPTION, description)
     }
     val uri = contentResolver.insert(Events.CONTENT_URI, values)
-
-    val eventID = uri!!.lastPathSegment!!.toLong()
-    Result.Success(eventID)
-  } catch (e: Exception) {
-    Result.Failure(CalendarError.Exception(e.stackTraceToString()))
+    return uri?.lastPathSegment?.toLong()
   }
 }
